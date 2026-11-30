@@ -677,20 +677,10 @@
         "version": {
           "type": "string"
         },
-        "year": {
-          "type": "number",
-          "minimum": 0,
-          "description": "Year manufactured"
-        },
-        "month": {
-          "type": "number",
-          "minimum": 0,
-          "description": "Month Manufactured"
-        },
         "registration_date": {
           "type": "string",
           "format": "date-time",
-          "description": "Date Manufactured"
+          "description": "Date of first registration of the vehicle"
         },
         "prices": {
           "type": "array",
