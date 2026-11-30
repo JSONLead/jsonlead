@@ -1,0 +1,1056 @@
+{
+  "$id": "https://raw.githubusercontent.com/JSONLead/jsonlead/master/schemas/jsonlead_v2.1.0.schema.json",
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "title": "JsonLead",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer",
+    "version"
+  ],
+  "definitions": {
+    "gdpr": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "object",
+          "additionalProperties": false,
+          "title": "GDPR Provider",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The consent provider name"
+            },
+            "proof_url": {
+              "type": "string",
+              "format": "uri",
+              "description": "The URL of the provider where proof of consent may be stored"
+            },
+            "proof_contents": {
+              "type": "string",
+              "description": "The relevant contents of the external proof"
+            }
+          }
+        },
+        "marketing": {
+          "type": "boolean",
+          "description": "Whether or not the customer has given consent to receive marketing communications"
+        },
+        "profiling": {
+          "type": "boolean",
+          "description": "Whether or not the customer has given consent to use his or her data for profiling"
+        },
+        "third_party": {
+          "type": "boolean",
+          "description": "Whether or not the customer has given consent to send his data to third party companies"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the consent. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The start date of the consent's validity. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The end date of the consent's validity. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "location": {
+          "type": "string",
+          "description": "Company, legal entity or subsidiary who collects the consets."
+        },
+        "custom": {
+          "type": "object",
+          "description": "Custom fields for the gdpr entry",
+          "additionalProperties": true
+        }
+      }
+    },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "title": "Country",
+          "type": "string",
+          "description": "Country code of the address (Following ISO 3166-1 alpha-2)"
+        },
+        "area_level_1": {
+          "title": "Area level 1",
+          "type": "string",
+          "description": "Level 1 administrative division of the address (Community, State).\n See https://en.wikipedia.org/wiki/List_of_administrative_divisions_by_country for more information"
+        },
+        "area_level_2": {
+          "title": "Area level 2",
+          "type": "string",
+          "description": "Level 2 administrative division of the address (Province, County).\n See https://en.wikipedia.org/wiki/List_of_administrative_divisions_by_country for more information"
+        },
+        "area_level_3": {
+          "title": "Area level 3",
+          "type": "string",
+          "description": "Level 3 administrative division of the address (French arrondissements).\n See https://en.wikipedia.org/wiki/List_of_administrative_divisions_by_country for more information"
+        },
+        "postal_code": {
+          "title": "Postal Code",
+          "type": "string",
+          "description": "Postal code of the address"
+        },
+        "locality": {
+          "title": "Locality",
+          "type": "string",
+          "description": "Municipalities of the address (Town, City)"
+        },
+        "route": {
+          "title": "Route",
+          "type": "string",
+          "description": "Street name of the address"
+        },
+        "street_number": {
+          "title": "Street number",
+          "type": "string",
+          "description": "Street number of the address"
+        },
+        "address_details": {
+          "title": "Adress details",
+          "type": "string",
+          "description": "Additional details about the address"
+        }
+      }
+    },
+    "customer": {
+      "title": "Customer",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers from your -and/or third party- databases or systems. This ID can be used by lead managers to corss-reference and update customer information"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the customer. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "business_details": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "For business accounts, information related to the company",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Company name"
+            },
+            "tax_id": {
+              "type": "string",
+              "description": "Tax ID number (VAT, EIN)"
+            },
+            "website": {
+              "type": "string",
+              "description": "Company website",
+              "format": "uri"
+            },
+            "phones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Company phone numbers (E.164)"
+            },
+            "emails": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "email"
+              },
+              "description": "Company emails"
+            },
+            "custom": {
+              "type": "object",
+              "description": "Custom fields for the contact",
+              "additionalProperties": true
+            }
+          }
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A list of unique identifiers that originates from an external database or system. This ID can be used by lead managers to cross-reference and update contact information."
+              },
+              "name": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Name of the contact",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "description": "First name"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Last name"
+                  },
+                  "gender": {
+                    "type": "string",
+                    "enum": [
+                      "male",
+                      "female",
+                      "other"
+                    ],
+                    "description": "Gender"
+                  },
+                  "salutation": {
+                    "type": "string",
+                    "description": "Salutation (Mr., Ms., etc)"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Work title"
+                  }
+                }
+              },
+              "government_issued_id": {
+                "type": "string",
+                "description": "Government-issued ID of the contact (e.g. ES CIF, ID Card)"
+              },
+              "phones": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The phone numbers of the contact (E.164)"
+              },
+              "emails": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "description": "The emails of the contact"
+              },
+              "gdpr_consents": {
+                "description": "GDPR consents of the contact",
+                "$ref": "#/definitions/gdpr"
+              },
+              "custom": {
+                "type": "object",
+                "description": "Custom fields for the contact",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "address": {
+          "description": "Addess of the customer",
+          "$ref": "#/definitions/address"
+        },
+        "owned_vehicles": {
+          "type": "array",
+          "description": "owned vehicles of the customer",
+          "items": {
+            "description": "The owned vehicles of the customer",
+            "unevaluatedProperties": false,
+            "allOf": [
+              { "$ref": "#/definitions/vehicle" },
+              {
+                "type": "object",
+                "properties": {
+                  "owned_since": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Date of vehicle ownership"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the customer"
+        }
+      }
+    },
+    "aftersales_lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "title": "Aftersales lead",
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the lead. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the aftersales lead on the destination database with the external system."
+        },
+        "assigned_to": {
+          "type": "string",
+          "description": "The user assigned to the aftersale"
+        },
+        "status": {
+          "type": "string",
+          "description": "The aftersales lead current status"
+        },
+        "status_history": {
+          "type": "object",
+          "description": "The aftersales lead status history",
+          "additionalProperties": { "type": "string", "format": "date-time" }
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the lead"
+        },
+        "vehicle": {
+          "description": "The vehicle associated with this aftersale",
+          "unevaluatedProperties": false,
+          "allOf": [
+            {
+              "$ref": "#/definitions/vehicle"
+            }
+          ]
+        },
+        "origin": {
+          "description": "The aftersale origin",
+          "$ref": "#/definitions/origin"
+        },
+        "dealer_location": {
+          "type": "string",
+          "description": "The location of the aftersale"
+        },
+        "tasks": {
+          "type": "array",
+          "description": "Task objects to associate with the aftersale",
+          "items": {
+            "$ref": "#/definitions/task"
+          }
+        },
+        "offers": {
+          "type": "array",
+          "description": "Offer objects to associate with the aftersale",
+          "items": {
+            "$ref": "#/definitions/offer"
+          }
+        },
+        "appointments": {
+          "type": "array",
+          "description": "Appointment objects to associate with the aftersale",
+          "items": {
+            "$ref": "#/definitions/appointment"
+          }
+        },
+        "comments": {
+          "type": "array",
+          "description": "Comment objects to associate with the aftersale",
+          "items": {
+            "$ref": "#/definitions/comment"
+          }
+        },
+        "related_urls": {
+          "description": "An array of URLs with information related to the aftersale",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the aftersale"
+        }
+      }
+    },
+    "sales_lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "title": "Sales lead",
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the lead. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "finance": {
+          "type": "object",
+          "description": "Information about the finance operation",
+          "additionalProperties": false,
+          "properties": {
+            "rate": {
+              "type": "number",
+              "description": "Interest rate of the operation"
+            },
+            "duration": {
+              "type": "number",
+              "description": "Duration of the finance operation (Number of periods)"
+            },
+            "period_unit": {
+              "type": "string",
+              "description": " of the finance operation",
+              "enum": ["week", "month", "year"]
+            },
+            "payment_value": {
+              "type": "number",
+              "description": "Amount to be paid each period of the operation"
+            },
+            "yearly_mileage": {
+              "type": "number",
+              "description": "Maximum yearly mileage of the operation"
+            },
+            "down_payment": {
+              "type": "number",
+              "description": "Down payment of the finance operation"
+            },
+            "finance_type": {
+              "type": "string",
+              "description": "Type of the finance operation"
+            }
+          }
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the sales lead on the destination database with the external system."
+        },
+        "assigned_to": {
+          "type": "string",
+          "description": "The user assigned to the sale"
+        },
+        "status": {
+          "type": "string",
+          "description": "The sales lead current status"
+        },
+        "status_history": {
+          "type": "object",
+          "description": "The sales lead status history",
+          "additionalProperties": { "type": "string", "format": "date-time" }
+        },
+        "vehicles": {
+          "type": "array",
+          "description": "The vehicles associated with this sale",
+          "items": {
+            "unevaluatedProperties": false,
+            "allOf": [
+              { "$ref": "#/definitions/vehicle" },
+              {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "number",
+                    "description": "Quantity of vehicles"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "origin": {
+          "description": "The origin of the sale",
+          "$ref": "#/definitions/origin"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the lead"
+        },
+        "dealer_location": {
+          "type": "string",
+          "description": "The location of the sale"
+        },
+        "inquiry": {
+          "type": "string",
+          "description": "The sale inquiry"
+        },
+        "tasks": {
+          "type": "array",
+          "description": "Task objects to associate with the sale",
+          "items": {
+            "$ref": "#/definitions/task"
+          }
+        },
+        "offers": {
+          "type": "array",
+          "description": "Offer objects to associate with the sale",
+          "items": {
+            "$ref": "#/definitions/offer"
+          }
+        },
+        "appointments": {
+          "type": "array",
+          "description": "Appointment objects to associate with the sale",
+          "items": {
+            "$ref": "#/definitions/appointment"
+          }
+        },
+        "comments": {
+          "type": "array",
+          "description": "Comment objects to associate with the sale",
+          "items": {
+            "$ref": "#/definitions/comment"
+          }
+        },
+        "related_urls": {
+          "description": "An array of URLs with information related to the sale",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the sale"
+        }
+      }
+    },
+    "appraisal_lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "title": "Appraisal lead",
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the lead. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the appraisal lead on the destination database with the external system."
+        },
+        "assigned_to": {
+          "type": "string",
+          "description": "The username assigned to the appraisal"
+        },
+        "status": {
+          "type": "string",
+          "description": "The appraisal lead current status"
+        },
+        "status_history": {
+          "type": "object",
+          "description": "The appraisal lead status history",
+          "additionalProperties": { "type": "string", "format": "date-time" }
+        },
+        "vehicles": {
+          "type": "array",
+          "items": {
+            "description": "The vehicles associated with this appraisal",
+            "unevaluatedProperties": false,
+            "allOf": [
+              {
+                "$ref": "#/definitions/vehicle"
+              }
+            ]
+          }
+        },
+        "origin": {
+          "description": "The appraisal origin",
+          "$ref": "#/definitions/origin"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the lead"
+        },
+        "dealer_location": {
+          "type": "string",
+          "description": "The location of the appraisal"
+        },
+        "appraisal_value": {
+          "type": "number",
+          "description": "The appraised value for the vehicles"
+        },
+        "tasks": {
+          "type": "array",
+          "description": "Task objects to associate with the appraisal",
+          "items": {
+            "$ref": "#/definitions/task"
+          }
+        },
+        "offers": {
+          "type": "array",
+          "description": "Offer objects to associate with the sale",
+          "items": {
+            "$ref": "#/definitions/offer"
+          }
+        },
+        "appointments": {
+          "type": "array",
+          "description": "Appointment objects to associate with the appraisal",
+          "items": {
+            "$ref": "#/definitions/appointment"
+          }
+        },
+        "comments": {
+          "type": "array",
+          "description": "Comment objects to associate with the appraisal",
+          "items": {
+            "$ref": "#/definitions/comment"
+          }
+        },
+        "related_urls": {
+          "description": "An array of URLs with information related to the appraisal",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the appraisal"
+        }
+      }
+    },
+    "vehicle": {
+      "title": "Vehicle",
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers from your -and/or third party- databases or systems. This ID can be used by lead managers to cross-reference and update customer information"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "new",
+            "used"
+          ],
+          "description": "Type"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "car",
+            "motorcycle",
+            "industrial"
+          ],
+          "description": "The vehicle category"
+        },
+        "stock_number": {
+          "type": "string",
+          "description": "Vehicle's human readable or friendly unique identifier from the Dealer Archives"
+        },
+        "body_style": {
+          "type": "string",
+          "description": "Body style"
+        },
+        "make": {
+          "type": "string",
+          "description": "Make"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model"
+        },
+        "model_year": {
+          "type": "number",
+          "description": "Year of the vehicle's model in 4 digit format"
+        },
+        "version": {
+          "type": "string"
+        },
+        "year": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Year manufactured"
+        },
+        "month": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Month Manufactured"
+        },
+        "registration_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date Manufactured"
+        },
+        "prices": {
+          "type": "array",
+          "description": "Vehicle prices",
+          "items": {
+            "$ref": "#/definitions/price"
+          }
+        },
+        "license_plate": {
+          "type": "string",
+          "description": "License place"
+        },
+        "mileage": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Mileage"
+        },
+        "doors": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Number of doors"
+        },
+        "seats": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Number of seats"
+        },
+        "warranty_months": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Duration of the warranty in months"
+        },
+        "vin": {
+          "type": "string",
+          "description": "Vehicle Identification Number"
+        },
+        "fuel": {
+          "type": "string",
+          "description": "Fuel Type"
+        },
+        "transmission": {
+          "type": "string",
+          "description": "Transmission Type"
+        },
+        "horsepower": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Horsepower (HP, CV)"
+        },
+        "colors": {
+          "type": "array",
+          "description": "Colors of the vehicle",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Name of the color (e.g. Black, blue, silver)"
+              },
+              "manufacturer_code": {
+                "type": "string",
+                "description": "Manufaturer code of the color"
+              },
+              "area": {
+                "type": "string",
+                "description": "Where this paint is applied, (e.g. Interior, Exterior)"
+              }
+            }
+          }
+        },
+        "urls": {
+          "type": "array",
+          "description": "Vehicle detail page URLS",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "dealer_location": {
+          "type": "string",
+          "description": "The location of the vehicle"
+        },
+        "media": {
+          "type": "array",
+          "description": "Vehicle media (Photos, Videos, 3D Models, etc)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "audio",
+                  "video",
+                  "3d_model"
+                ],
+                "description": "Type of the media item"
+              },
+              "url": {
+                "type": "string",
+                "description": "Public URL where the media item is hosted"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the media item (e.g. Front view, Rear View, Interior video, etc)"
+              }
+            }
+          }
+        },
+        "engine_size": {
+          "type": "number",
+          "description": "Engine volume (cc3)"
+        },
+        "equipment": {
+          "type": "array",
+          "description": "Vehicle equipment",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "optional": {
+                "type": "boolean",
+                "description": "Whether or not the item comes at an extra cost, or is factory-included"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the equipment item"
+              },
+              "prices": {
+                "type": "array",
+                "description": "Equipment item prices",
+                "items": {
+                  "$ref": "#/definitions/price"
+                }
+              },
+              "category": {
+                "type": "string",
+                "description": "Category of the equipment item (Comfort, Security, Interior, etc)"
+              },
+              "code": {
+                "type": "string",
+                "description": "Manufacturer code of the equipment item"
+              }
+            }
+          }
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the vehicle"
+        }
+      }
+    },
+    "origin": {
+      "title": "Origin",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "The source of the lead"
+        },
+        "medium": {
+          "type": "string",
+          "description": "The medium of the lead"
+        },
+        "campaign": {
+          "type": "string",
+          "description": "The campaign of the lead"
+        }
+      }
+    },
+    "task": {
+      "title": "Task",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the task on the destination database with the external system."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the task. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The due date of the task. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "assigned_to": {
+          "type": "string",
+          "description": "The user assigned to this task"
+        },
+        "description": {
+          "type": "string",
+          "description": "The task description"
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the task"
+        }
+      }
+    },
+    "offer": {
+      "title": "Offer",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the offer on the destination database with the external system."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The offered amount, in the local currency"
+        },
+        "description": {
+          "type": "string",
+          "description": "The description of the offer"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the offer. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the offer"
+        }
+      }
+    },
+    "appointment": {
+      "title": "Appointment",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the appointment on the destination database with the external system."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the appointment. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The start date of the appointment. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The end date of the appointment. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "assigned_to": {
+          "type": "string",
+          "description": "The user assigned to the appointment"
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the appointment"
+        }
+      }
+    },
+    "comment": {
+      "title": "Comment",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the comment on the destination database with the external system."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation date of the comment. Should follow ISO 8601 (2024-02-06T15:26:17.683Z)"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the comment"
+        },
+        "custom": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Custom fields for the comment"
+        }
+      }
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "retail",
+            "wholesale",
+            "msrp",
+            "export"
+          ],
+          "description": "The type of the price"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The price amount"
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the price (ISO 4217)"
+        }
+      }
+    }
+  },
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Version of the JSONLead schema",
+      "const": "https://jsonlead.org/2.1.0/schema",
+      "default": "https://jsonlead.org/2.1.0/schema"
+    },
+    "customer": {
+      "type": "object",
+      "$ref": "#/definitions/customer",
+      "description": "The customer object"
+    },
+    "sales_lead": {
+      "type": "object",
+      "$ref": "#/definitions/sales_lead",
+      "description": "The sales lead."
+    },
+    "appraisal_lead": {
+      "type": "object",
+      "$ref": "#/definitions/appraisal_lead",
+      "description": "The appraisal lead."
+    },
+    "aftersales_lead": {
+      "type": "object",
+      "$ref": "#/definitions/aftersales_lead",
+      "description": "The aftersales lead."
+    }
+  }
+}

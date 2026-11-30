@@ -34,6 +34,7 @@ import {
 const VERSIONS = {
   '1.0.0': { default: { version: '1.0.0', client: {} }},
   '2.0.0': { default: { }},
+  '2.1.0': { default: { }},
 }
 
 const removeEmpty = obj => Object
@@ -78,7 +79,8 @@ const Builder = () => {
       <div style={{flex: 1, display: 'flex', flexDirection: 'column', gap: '1em', padding: '2em', overflow: 'auto'}}>
         <select className='form-control' value={version} onChange={e => setVersion(e.target.value)}>
           <option value="1.0.0">Version 1.0.0</option>
-          <option value="2.0.0">Version 2.0.0 (Beta)</option>
+          <option value="2.0.0">Version 2.0.0</option>
+          <option value="2.1.0">Version 2.1.0 (Beta)</option>
         </select>
         <Form
           schema={schema}
