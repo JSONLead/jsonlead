@@ -9,6 +9,26 @@
     "version"
   ],
   "definitions": {
+    "foreign_id": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "id"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[^-]+$",
+          "description": "The system the identifier originates from. It cannot contain hyphens"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The identifier on that system"
+        }
+      }
+    },
     "gdpr": {
       "type": "object",
       "additionalProperties": false,
@@ -130,7 +150,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers from your -and/or third party- databases or systems. This ID can be used by lead managers to corss-reference and update customer information"
         },
@@ -188,7 +208,7 @@
               "ids": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "$ref": "#/definitions/foreign_id"
                 },
                 "description": "A list of unique identifiers that originates from an external database or system. This ID can be used by lead managers to cross-reference and update contact information."
               },
@@ -300,7 +320,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the aftersales lead on the destination database with the external system."
         },
@@ -430,7 +450,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the sales lead on the destination database with the external system."
         },
@@ -538,7 +558,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the appraisal lead on the destination database with the external system."
         },
@@ -633,7 +653,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers from your -and/or third party- databases or systems. This ID can be used by lead managers to cross-reference and update customer information"
         },
@@ -863,7 +883,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the task on the destination database with the external system."
         },
@@ -900,7 +920,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the offer on the destination database with the external system."
         },
@@ -932,7 +952,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the appointment on the destination database with the external system."
         },
@@ -970,7 +990,7 @@
         "ids": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/foreign_id"
           },
           "description": "A list of unique identifiers that originates from an external database or system. It is meant to cross-reference the comment on the destination database with the external system."
         },
