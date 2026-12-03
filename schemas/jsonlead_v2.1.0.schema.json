@@ -263,6 +263,10 @@
                 },
                 "description": "The emails of the contact"
               },
+              "web_visitor_id": {
+                "type": "string",
+                "description": "Website visitor ID of the contact. It can be used to link the contact with their activity on the dealer's website"
+              },
               "gdpr_consents": {
                 "description": "GDPR consents of the contact",
                 "$ref": "#/definitions/gdpr"
