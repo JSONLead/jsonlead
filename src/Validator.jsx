@@ -21,6 +21,7 @@ import {
 const VERSIONS = {
   '1.0.0': { default: { version: '1.0.0', client: {} }},
   '2.0.0': { default: { }},
+  '2.1.0': { default: { }},
 }
 
 const jsonPrettyfier = json => json.split('').reduce((acc, ch) => {
